@@ -541,7 +541,7 @@ table.t thead th{background:var(--pv-band);font-weight:700}
 .pv-season__link:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pv-facts{display:none}
 @media (min-width:64em){
-  .pv-hero__grid{grid-template-columns:minmax(0,1fr) auto;column-gap:3rem;padding:0 max(var(--pv-pad),calc((100% - var(--pv-max))/2 + var(--pv-pad)))}
+  .pv-hero__grid{grid-template-columns:minmax(0,1fr);column-gap:3rem;padding:0 max(var(--pv-pad),calc((100% - var(--pv-max))/2 + var(--pv-pad)))}
   .pv-hero__box{padding:2.5rem 0 2.25rem}
   .pv-hero h1{margin:0 0 1rem}
   .pv-hero .usa-search{max-width:46rem}

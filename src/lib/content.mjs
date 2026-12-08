@@ -236,7 +236,6 @@ R['']=()=>`
  <form class="usa-search usa-search--big" role="search" action="/search/"><label class="usa-sr-only" for="homeq">Search the site</label><input class="usa-input" id="homeq" type="search" name="q" placeholder="Search for meters, minutes, outages…"><button class="usa-button" type="submit"><span class="usa-search__submit-text">Search</span></button></form>
  <dl class="pv-facts" aria-label="Quick facts"><div><dt>Office hours</dt><dd>Monday to Thursday, 7 am to 5 pm</dd></div><div><dt>Office phone</dt><dd><a href="tel:18016216555">(801) 621-6555</a></dd></div><div><dt>Office</dt><dd>471 West 2nd Street, Ogden</dd></div></dl>
 </div>
-${seasonPanel()}
 </div></section>
 <section class="grid-container pv-tasks" aria-labelledby="tasksh"><h2 id="tasksh">I want to…</h2>
  <ul>${REQUESTS.map(([t,s,h,i])=>`<li><a href="${h}">${ic(i)}<span>${t}</span></a></li>`).join('')}</ul></section>
