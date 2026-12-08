@@ -74,7 +74,7 @@ const SHORT = {'Meetings and Boards':'Meetings','Building and Development':'Buil
 </div>
 <script>
 import '@uswds/uswds';
-import { R, ctx, loadDiagram, fix } from '../lib/content.mjs';
+import { R, ctx, loadDiagram, fix, B, searchHits, searchResults } from '../lib/content.mjs';
 const route = document.body.dataset.route;
 const main = document.getElementById('main');
 function markSubnav(){
@@ -127,6 +127,46 @@ document.getElementById('fbsend').onclick = () => {
   t.value=''; document.querySelectorAll('input[name=fbf]').forEach(x => x.checked = false);
   document.getElementById('fbmsg').textContent = 'Feedback saved. Thank you.';
 };
+
+/* live search suggestions (combobox) */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hl = (t, q) => { const w = q.trim().split(/\s+/).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); return w.length ? esc(t).replace(new RegExp('(' + w.join('|') + ')', 'ig'), '<mark>$1</mark>') : esc(t); };
+const TYPE = {'Pages':'Page','News':'News','Agendas':'Agenda','Minutes':'Minutes','Meeting schedules':'Schedule','Documents':'Document','Water data':'Water data'};
+function setupSuggest(input){
+  if (input.dataset.sg) return; input.dataset.sg = '1';
+  const form = input.closest('form'); form.classList.add('pv-sg-wrap');
+  const list = document.createElement('ul'); list.className = 'pv-suggest'; list.id = input.id + '-sg'; list.setAttribute('role','listbox'); list.hidden = true;
+  form.appendChild(list);
+  input.setAttribute('role','combobox'); input.setAttribute('aria-autocomplete','list'); input.setAttribute('aria-expanded','false'); input.setAttribute('aria-controls', list.id);
+  let items = [], active = -1, timer;
+  const close = () => { list.hidden = true; input.setAttribute('aria-expanded','false'); input.removeAttribute('aria-activedescendant'); active = -1; };
+  const go = h => { const u = /^https?:/.test(h) ? h : B(h); if (/\.pdf(\?|$)/i.test(h)) window.open(u, '_blank', 'noopener'); else location.href = u; };
+  const paint = () => [...list.children].forEach((li, i) => { li.setAttribute('aria-selected', i === active); if (i === active) { input.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({block:'nearest'}); } });
+  const render = () => {
+    const q = input.value; items = q.trim().length >= 2 ? searchHits(q).slice(0, 8) : [];
+    if (!items.length) { list.innerHTML = q.trim().length >= 2 ? '<li class="pv-suggest__none" role="presentation">No matches. Press Enter to search everything.</li>' : ''; list.hidden = q.trim().length < 2; input.setAttribute('aria-expanded', String(!list.hidden)); return; }
+    list.innerHTML = items.map((x, i) => `<li id="${list.id}-${i}" role="option" aria-selected="false" data-h="${esc(x.r[1])}"><span class="pv-suggest__t">${hl(x.r[0], q)}</span><span class="pv-suggest__k">${TYPE[x.r[3]] || x.r[3]}${/\.pdf(\?|$)/i.test(x.r[1]) ? ' (PDF)' : ''}</span></li>`).join('')
+      + `<li class="pv-suggest__all" role="option" id="${list.id}-all" data-all="1" aria-selected="false">See all results for “${esc(q.trim())}”</li>`;
+    list.hidden = false; input.setAttribute('aria-expanded','true'); active = -1;
+  };
+  input.addEventListener('input', () => {
+    render();
+    if (input.id === 'sq') { clearTimeout(timer); timer = setTimeout(() => { const r = document.getElementById('sres'); if (r) r.innerHTML = fix(searchResults(input.value)); history.replaceState(null, '', location.pathname + (input.value.trim() ? '?q=' + encodeURIComponent(input.value.trim()) : '')); }, 150); }
+  });
+  input.addEventListener('keydown', e => {
+    const n = list.children.length;
+    if (e.key === 'ArrowDown' && !list.hidden) { e.preventDefault(); active = (active + 1) % n; paint(); }
+    else if (e.key === 'ArrowUp' && !list.hidden) { e.preventDefault(); active = (active - 1 + n) % n; paint(); }
+    else if (e.key === 'Escape') { close(); }
+    else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); const li = list.children[active]; if (li.dataset.all) { close(); if (input.id !== 'sq') form.submit(); } else go(li.dataset.h); }
+    else if (e.key === 'Enter' && input.id === 'sq') { close(); }
+  });
+  list.addEventListener('mousedown', e => { const li = e.target.closest('li[role=option]'); if (!li) return; e.preventDefault(); if (li.dataset.all) { close(); if (input.id !== 'sq') form.submit(); } else go(li.dataset.h); });
+  input.addEventListener('blur', () => setTimeout(close, 120));
+  input.addEventListener('focus', () => { if (input.value.trim().length >= 2) render(); });
+}
+const bindSuggest = () => document.querySelectorAll('#homeq, #sq').forEach(setupSuggest);
+bindSuggest(); new MutationObserver(bindSuggest).observe(main, { childList: true });
 </script>
 </body>
 </html>
