@@ -659,3 +659,7 @@ h1,h2,h3{letter-spacing:-.015em}
 .pv-sform{max-width:44rem;margin-bottom:1.25rem}
 .pv-scount{color:#56606c;margin:0 0 .5rem}
 .pv-hero--photo{overflow:visible!important;z-index:5}.pv-hero--photo .pv-hero__img{clip-path:inset(0)}
+/* section title above the side menu */
+.pv-side__title{margin:0 0 .5rem;font-size:1.25rem;font-weight:800;line-height:1.2}
+.pv-side__title a{color:var(--pv-ink,#1b1b1b);text-decoration:none}
+.pv-side__title a:hover{color:var(--pv-blue);text-decoration:underline}

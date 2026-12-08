@@ -121,11 +121,11 @@ export const URGENT=null;
 export const UPDATED="December 8, 2026";
 
 export const NAV=[
- {t:"Residents",h:"/residents",kids:[["Get your meter portal login","/residents/meters"],["Check the watering schedule","/residents/watering"],["Check for a water outage","/residents/outage"],["Get water-saving tips","/residents/conservation"],["Read the secondary water safety notice","/residents/safety"],["Read the meter project questions and answers","/news/meter-project"],["See when the water season ends","/news/end-of-season"]]},
- {t:"Meetings and Boards",h:"/meetings",kids:[["Find agendas","/meetings?show=agendas"],["Read meeting minutes","/meetings?show=minutes"],["See meeting schedules","/meetings?show=schedules"],["Find public hearings","/meetings?show=hearings"],["See board members","/meetings?show=boards"],["Ogden River Water Users’ Association","/meetings/orwua"],["South Ogden Conservation District","/meetings/socd"],["Weber-Box Elder Conservation District","/meetings/wbecd"]]},
- {t:"Building and Development",h:"/development",kids:[["Apply for a service connection","/development/connections"],["Download the design standards","/development/design-standards"],["See construction projects","/development/projects"],["Find your district on a map","/development/maps"],["Get an inclusion or exclusion petition","/forms"]]},
+ {t:"Residents",h:"/residents",kids:[["Meters and portal login","/residents/meters"],["Watering schedule","/residents/watering"],["Outage map","/residents/outage"],["Water-saving tips","/residents/conservation"],["Water safety","/residents/safety"],["Meter project Q&A","/news/meter-project"],["End of water season","/news/end-of-season"]]},
+ {t:"Meetings and Boards",h:"/meetings",kids:[["Agendas","/meetings?show=agendas"],["Minutes","/meetings?show=minutes"],["Meeting schedules","/meetings?show=schedules"],["Public hearings","/meetings?show=hearings"],["Board members","/meetings?show=boards"],["Ogden River Water Users’ Association","/meetings/orwua"],["South Ogden Conservation District","/meetings/socd"],["Weber-Box Elder Conservation District","/meetings/wbecd"]]},
+ {t:"Building and Development",h:"/development",kids:[["Service connections","/development/connections"],["Design standards","/development/design-standards"],["Construction projects","/development/projects"],["District maps","/development/maps"],["Petitions","/forms"]]},
  {t:"Water Data",h:"/water-data",kids:[["North Canal","/water-data?g=North%20Canal"],["South Canal","/water-data?g=South%20Canal"],["Dam","/water-data?g=Dam"],["Trash racks","/water-data?g=Trash%20Racks"]]},
- {t:"About",h:"/about",kids:[["About Pineview Water Systems","/about"],["Read news and notices","/news"],["Download forms and petitions","/forms"],["Apply for a job","/forms/employment"],["Contact us","/contact"]]}
+ {t:"About",h:"/about",kids:[["About us","/about"],["News and notices","/news"],["Forms and petitions","/forms"],["Jobs","/forms/employment"],["Contact us","/contact"]]}
 ];
 export const FB="https://www.facebook.com/Pineview-Water-Systems-866995156741998/";
 function icons(){return {
@@ -180,30 +180,30 @@ const sc=t=>t.charAt(0)+t.slice(1).toLowerCase();
 export function page(crumb,title,intro,body,sec,extra,opts={}){
  const n=sec&&NAV.find(x=>x.t==sec);
  const toc=opts.toc||(body.match(/<h2[ >]/g)||[]).length>=4;
- const side=n?`<nav aria-label="${n.t}"><ul class="usa-sidenav"><li class="usa-sidenav__item"><a href="${n.h}">${sc(n.t)} overview</a></li>${n.kids.map(k=>`<li class="usa-sidenav__item"><a href="${k[1]}">${k[0]}</a></li>`).join('')}</ul>${extra?`<div class="pv-extra">${extra}</div>`:''}</nav>`:'';
+ const side=n&&crumb.length?`<nav aria-label="${n.t}"><p class="pv-side__title"><a href="${n.h}">${sc(n.t)}</a></p><ul class="usa-sidenav">${n.kids.map(k=>`<li class="usa-sidenav__item"><a href="${k[1]}">${k[0]}</a></li>`).join('')}</ul>${extra?`<div class="pv-extra">${extra}</div>`:''}</nav>`:'';
  const bc=`<nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list"><li class="usa-breadcrumb__list-item"><a class="usa-breadcrumb__link" href="/"><span>Home</span></a></li>${crumb.map(c=>`<li class="usa-breadcrumb__list-item"><a class="usa-breadcrumb__link" href="${c[1]}"><span>${c[0]}</span></a></li>`).join('')}<li class="usa-breadcrumb__list-item usa-current" aria-current="page"><span>${title.replace(/<[^>]+>/g,'')}</span></li></ol></nav>`;
  const rel=RELATED[sec||'']||RELATED[''];
  const rail=`<aside class="pv-rail" aria-label="Related">${toc?`<div class="pv-toc"><aside class="usa-in-page-nav" data-title-text="On this page" data-title-heading-level="h2" data-scroll-offset="0" data-root-margin="0px 0px 0px 0px" data-threshold="1" data-heading-elements="h2" data-main-content-selector=".pv-prose"></aside></div>`:''}<div class="pv-related"><h2>Related</h2><ul>${rel.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>${CONTACT}</aside>`;
  return `<div class="pv-phead pv-phead--photo"><img class="pv-phead__img" src="${IMG.lake}" alt="" referrerpolicy="no-referrer"><div class="grid-container">${bc}<h1>${title}</h1>${intro?`<p class="usa-intro">${intro}</p>`:''}</div></div>
  <div class="grid-container pv-pbody"><div class="pv-layout${side?' has-side':''}">${side?`<aside class="pv-side">${side}</aside>`:''}<div class="usa-prose pv-prose">${body}</div>${rail}</div></div>`}
 const RELATED={
- '':[["Check for a water outage","/residents/outage"],["Get your meter portal login","/residents/meters"],["Find agendas and minutes","/meetings"],["Read news and notices","/news"]],
- 'Residents':[["Read news and notices","/news"],["Look up reservoir and canal levels","/water-data"],["Find agendas and minutes","/meetings"],["Apply for a service connection","/development/connections"]],
- 'Meetings and Boards':[["Read the public hearing notices","/news?c=Meeting"],["Find your district on a map","/development/maps"],["Download forms and petitions","/forms"],["Request a meeting accommodation","/contact"]],
- 'Building and Development':[["Ask about connection fees","/contact"],["Download forms and petitions","/forms"],["Find agendas and minutes","/meetings"],["Look up reservoir and canal levels","/water-data"]],
- 'Water Data':[["Check for a water outage","/residents/outage"],["Check the watering schedule","/residents/watering"],["Read news and notices","/news"]],
- 'About':[["Find agendas and minutes","/meetings"],["See board members","/meetings?show=boards"],["Contact us","/contact"],["See every page (site map)","/site-map"]]};
+ '':[["Outage map","/residents/outage"],["Meters and portal login","/residents/meters"],["Agendas and minutes","/meetings"],["News and notices","/news"]],
+ 'Residents':[["News and notices","/news"],["Reservoir and canal levels","/water-data"],["Agendas and minutes","/meetings"],["Service connections","/development/connections"]],
+ 'Meetings and Boards':[["Read the public hearing notices","/news?c=Meeting"],["District maps","/development/maps"],["Forms and petitions","/forms"],["Request a meeting accommodation","/contact"]],
+ 'Building and Development':[["Ask about connection fees","/contact"],["Forms and petitions","/forms"],["Agendas and minutes","/meetings"],["Reservoir and canal levels","/water-data"]],
+ 'Water Data':[["Outage map","/residents/outage"],["Watering schedule","/residents/watering"],["News and notices","/news"]],
+ 'About':[["Agendas and minutes","/meetings"],["Board members","/meetings?show=boards"],["Contact us","/contact"],["See every page (site map)","/site-map"]]};
 
 const linklist=list=>`<ul class="pv-links">${list.map(([t,s,h,i])=>`<li><a href="${h}"><span><b>${t}</b><small>${s}</small></span></a></li>`).join('')}</ul>`;
 const REQUESTS=[
- ["Check for a water outage","Search your address on the outage map","/residents/outage","alert"],
- ["Get your meter portal login","Email the meter team, then follow the Waterscope guides","/residents/meters","meter"],
+ ["Outage map","Search your address on the outage map","/residents/outage","alert"],
+ ["Meters and portal login","Email the meter team, then follow the Waterscope guides","/residents/meters","meter"],
  ["See the watering schedule","2026 restrictions and season dates","/residents/watering","drop"],
- ["Find agendas and minutes","All three boards in one place","/meetings","cal"],
+ ["Agendas and minutes","All three boards in one place","/meetings","cal"],
  ["Apply for a new connection","Permits, fees and master valve rules","/development/connections","valve"],
  ["Download a petition or form","Inclusion, exclusion and employment","/forms","doc"],
- ["Look up reservoir and canal levels","Live diagrams and data workbooks","/water-data","chart"],
- ["Find your district on a map","South Ogden and Weber-Box Elder maps","/development/maps","map"]];
+ ["Reservoir and canal levels","Live diagrams and data workbooks","/water-data","chart"],
+ ["District maps","South Ogden and Weber-Box Elder maps","/development/maps","map"]];
 const ABOUT=`<p>Pineview Water Systems consists of three entities: <a href="/meetings/orwua">Ogden River Water Users’ Association</a>, <a href="/meetings/socd">South Ogden Conservation District</a>, and <a href="/meetings/wbecd">Weber-Box Elder Conservation District</a>.</p>
 <p>The Ogden River Water Users Association, a non-profit organization, was incorporated according to the Business Corporation Act of Utah, and the two Conservation Districts were organized according to Title 73, Chapter 7 of the Utah Code Annotated 1953 and are Special Irrigation Districts.</p>
 <p>All three entities have a Board of Directors. A General Manager is directly responsible to each Board of Directors for the entire operation of the three organizations. An executive committee, composed of the President of each Board and two additional directors, is established each year to coordinate management of the Pineview Water Systems at the Board level between the three organizations.</p>`;
@@ -253,7 +253,7 @@ R['']=()=>`
 </div></div></section>`;
 /* Residents */
 R['residents']=()=>page([],"Residents","Help for secondary water customers: meters, watering, outages and safety.",seasonLine()+linklist([
- ["Get your meter portal login","Request your login and read the Waterscope guides","/residents/meters","meter"],["Check the watering schedule","The 2026 schedule and when the season ends","/residents/watering","drop"],["Check for a water outage","Search your address on the outage map","/residents/outage","alert"],["Get water-saving tips","Slow the Flow, rebates and watering times","/residents/conservation","leaf"],["Read the safety notice","Why you should never drink secondary water","/residents/safety","alert"],["Read the meter project Q&A","Questions and answers about the new meters","/news/meter-project","valve"],["See when the season ends","Water was turned off September 15","/news/end-of-season","cal"],["Apply for a connection or fix a master valve","Permits, fees, repairs and pumps","/development/connections","valve"]]),"Residents");
+ ["Meters and portal login","Request your login and read the Waterscope guides","/residents/meters","meter"],["Watering schedule","The 2026 schedule and when the season ends","/residents/watering","drop"],["Outage map","Search your address on the outage map","/residents/outage","alert"],["Water-saving tips","Slow the Flow, rebates and watering times","/residents/conservation","leaf"],["Water safety","Why you should never drink secondary water","/residents/safety","alert"],["Meter project Q&A","Questions and answers about the new meters","/news/meter-project","valve"],["End of water season","Water was turned off September 15","/news/end-of-season","cal"],["Service connections","Permits, fees, repairs and pumps","/development/connections","valve"]]),"Residents");
 R['meters']=()=>page([["Residents","/residents"]],"Meter information",null,METER_BODY+`<h2>About the meter project</h2><p>Read the <a href="/news/meter-project">meter project questions and answers</a>.</p>`,"Residents");
 R['watering']=()=>page([["Residents","/residents"]],"Watering restrictions","Avoid evaporation: don’t water between 10 am and 6 pm.",`${seasonLine()}<h2>2026 watering restrictions</h2>${NOTICES.find(n=>n.id=='watering-restrictions').body()}<h2>End of water season</h2>${NOTICES.find(n=>n.id=='end-of-season').body()}<p>See also the state’s <a href="https://conservewater.utah.gov/weekly-lawn-watering-guide/" target="_blank" rel="noopener">weekly lawn watering guide</a>.</p>`,"Residents");
 R['outage']=()=>page([["Residents","/residents"]],"Water outage map",null,OUTAGE_BODY+`<p>For a water emergency after hours, call <a href="tel:18017918688">(801) 791-8688</a>.</p>`,"Residents");
@@ -294,7 +294,7 @@ R['district']=(q,k)=>{const e=ENT[k];if(!e)return R['404']();
 
 /* Development */
 R['development']=()=>page([],"Building and development","For property owners, developers, engineers and contractors connecting to the secondary water system.",linklist([
- ["Apply for a service connection","Permits, fees, master valves and pumps","/development/connections","valve"],["Download the design standards","October 2026 edition, with standard drawings","/development/design-standards","doc"],["See construction projects","Current district projects","/development/projects","build"],["Find your district on a map","South Ogden and Weber-Box Elder service areas","/development/maps","map"],["Get an inclusion or exclusion petition","Bring land into a district or take it out","/forms","doc"]]),"Building and Development");
+ ["Service connections","Permits, fees, master valves and pumps","/development/connections","valve"],["Design standards","October 2026 edition, with standard drawings","/development/design-standards","doc"],["Construction projects","Current district projects","/development/projects","build"],["District maps","South Ogden and Weber-Box Elder service areas","/development/maps","map"],["Petitions","Bring land into a district or take it out","/forms","doc"]]),"Building and Development");
 R['connections']=()=>page([["Building and development","/development"]],"Service connection information","How to connect to the secondary water system, and how to look after your master valve.",`
 <h2>How to get a new connection</h2>
 <ol class="usa-process-list">
