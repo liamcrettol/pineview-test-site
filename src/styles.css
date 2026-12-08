@@ -663,3 +663,14 @@ h1,h2,h3{letter-spacing:-.015em}
 .pv-side__title{margin:0 0 .5rem;font-size:1.25rem;font-weight:800;line-height:1.2}
 .pv-side__title a{color:var(--pv-ink,#1b1b1b);text-decoration:none}
 .pv-side__title a:hover{color:var(--pv-blue);text-decoration:underline}
+/* home: "I want to" tiles and News side by side, both above the fold */
+.pv-hero--photo{padding:2.5rem 0 1.75rem}
+.pv-split{display:grid;grid-template-columns:1fr;gap:2.5rem;padding-top:2rem;padding-bottom:2.5rem}
+.pv-split .pv-tasks{padding:0}
+.pv-split .pv-tasks ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.pv-split .pv-tasks a{min-height:0;padding:1rem 1.1rem}
+.pv-split .pv-home__news .pv-newslist a{padding:.85rem 0}
+.pv-split .pv-home__news .pv-newslist img{width:6.5rem;height:4.25rem}
+@media (min-width:64em){.pv-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem}}
+.pv-home__grid--two{grid-template-columns:1fr}
+@media (min-width:48em){.pv-home__grid.pv-home__grid--two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem}}

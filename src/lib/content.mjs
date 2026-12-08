@@ -242,11 +242,13 @@ R['']=()=>`
  <dl class="pv-facts" aria-label="Quick facts"><div><dt>Office hours</dt><dd>Monday to Thursday, 7 am to 5 pm</dd></div><div><dt>Office phone</dt><dd><a href="tel:18016216555">(801) 621-6555</a></dd></div><div><dt>Office</dt><dd>471 West 2nd Street, Ogden</dd></div></dl>
 </div>
 </div></section>
-<section class="grid-container pv-tasks" aria-labelledby="tasksh"><h2 id="tasksh">I want to…</h2>
+<div class="grid-container pv-split">
+<section class="pv-tasks" aria-labelledby="tasksh"><h2 id="tasksh">I want to…</h2>
  <ul>${REQUESTS.map(([t,s,h,i])=>`<li><a href="${h}"><span class="pv-task__ic">${ic(i)}</span><span class="pv-task__tx"><b>${t}</b><small>${s}</small></span></a></li>`).join('')}</ul></section>
-<section class="pv-band"><div class="grid-container pv-home"><div class="pv-home__grid">
- <div class="pv-home__news"><div class="pv-sechead"><h2>News and notices</h2><a class="usa-link" href="/news">All news</a></div><ul class="pv-newslist">${NOTICES.slice(0,4).map(n=>`<li><a href="/news/${n.id}"><span class="pv-newslist__tx"><time datetime="${n.date}">${fmt(n.date)}</time><b>${n.title}</b><small>${n.sum}</small></span>${NEWSIMG[n.id]?`<img src="${NEWSIMG[n.id]}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</a></li>`).join('')}</ul></div>
- <div class="pv-home__meet"><div class="pv-sechead"><h2>Upcoming meetings</h2><a class="usa-link" href="/meetings">All meetings</a></div>
+ <section class="pv-home__news" aria-label="News and notices"><div class="pv-sechead"><h2>News and notices</h2><a class="usa-link" href="/news">All news</a></div><ul class="pv-newslist">${NOTICES.slice(0,4).map(n=>`<li><a href="/news/${n.id}"><span class="pv-newslist__tx"><time datetime="${n.date}">${fmt(n.date)}</time><b>${n.title}</b><small>${n.sum}</small></span>${NEWSIMG[n.id]?`<img src="${NEWSIMG[n.id]}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</a></li>`).join('')}</ul></section>
+</div>
+<section class="pv-band"><div class="grid-container pv-home"><div class="pv-home__grid pv-home__grid--two">
+<div class="pv-home__meet"><div class="pv-sechead"><h2>Upcoming meetings</h2><a class="usa-link" href="/meetings">All meetings</a></div>
   <ul class="pv-events"><li><a href="/news/socd-hearing"><span class="chip d-socd"><b>Dec</b>15</span><span><strong>South Ogden public hearing</strong><small>2027 budget hearing, 6:00 pm, district office</small></span></a></li><li><a href="/news/wbecd-hearing"><span class="chip d-wbecd"><b>Dec</b>15</span><span><strong>Weber-Box Elder public hearing</strong><small>2027 budget hearing, 7:00 pm, district office</small></span></a></li><li><a href="/meetings?show=agendas"><span class="chip"><b>All</b>3</span><span><strong>Find December agendas</strong><small>All three boards</small></span></a></li></ul></div>
  <div class="pv-home__help"><div class="pv-sechead"><h2>Contact us</h2></div><p><b>Office</b> <a href="tel:18016216555">(801) 621-6555</a><br>Monday to Thursday, 7 am to 5 pm<br>471 West 2nd Street, Ogden</p><p><b>After-hours emergency</b> <a href="tel:18017918688">(801) 791-8688</a></p><p><a href="mailto:support@pineviewwater.com">support@pineviewwater.com</a></p>
   <div class="pv-warning"><p class="pv-warning__h">Secondary water is untreated.</p><p>Never drink it or use it in pools. <a href="/residents/safety">Read the safety notice</a></p></div></div>
