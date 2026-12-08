@@ -1,0 +1,14 @@
+{
+  "name": "pineview-test-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@uswds/uswds": "^3.14.0",
+    "astro": "^7.4.14"
+  }
+}

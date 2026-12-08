@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { R, ctx, ENT, WATER, NOTICES } from '../lib/content.mjs';
+export function getStaticPaths() {
+  const S = (slug, key, section, opts = {}) => ({ params: { slug }, props: { key, section, ...opts } });
+  const list = [
+    S(undefined, '', ''),
+    S('residents', 'residents', 'Residents'), S('residents/meters', 'meters', 'Residents'), S('residents/watering', 'watering', 'Residents'),
+    S('residents/outage', 'outage', 'Residents'), S('residents/conservation', 'conservation', 'Residents'), S('residents/safety', 'safety', 'Residents'),
+    S('meetings', 'meetings', 'Meetings and Boards', { client: true }),
+    S('development', 'development', 'Building and Development'), S('development/connections', 'connections', 'Building and Development'),
+    S('development/design-standards', 'design-standards', 'Building and Development'), S('development/projects', 'projects', 'Building and Development'),
+    S('development/maps', 'maps', 'Building and Development'),
+    S('water-data', 'water-data', 'Water Data', { client: true }),
+    S('about', 'about', 'About'), S('news', 'news', 'About', { client: true }), S('forms', 'forms', 'About'), S('forms/employment', 'employment', 'About'),
+    S('contact', 'contact', 'About'), S('site-map', 'sitemap', ''), S('search', 'search', '', { client: true }), S('feedback', 'feedback', '', { client: true, clientOnly: true }),
+  ];
+  Object.keys(ENT).forEach(k => list.push(S('meetings/' + k, 'district', 'Meetings and Boards', { arg: k })));
+  WATER.forEach(g => g.items.forEach(i => list.push(S('water-data/' + i.s, 'water-data/item', 'Water Data', { arg: i.s }))));
+  NOTICES.forEach(n => list.push(S('news/' + n.id, 'news/item', 'About', { arg: n.id })));
+  return list;
+}
+const { key, section, variant, client, clientOnly, arg } = Astro.props;
+ctx.variant = variant || 'A';
+const q = new URLSearchParams();
+const html = clientOnly ? '<div class="wrap" style="padding:40px 0">Loading…</div>' : (arg ? R[key](q, arg) : R[key](q));
+const title = key === '' ? '' : clientOnly ? (key.charAt(0).toUpperCase() + key.slice(1)) : (html.match(/<h1>(.*?)<\/h1>/) || [, ''])[1].replace(/<[^>]+>/g, '');
+---
+<Base title={title} html={html} route={client ? key : ''} section={section} />

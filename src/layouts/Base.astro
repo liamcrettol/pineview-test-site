@@ -1,0 +1,125 @@
+---
+import '@uswds/uswds/css/uswds.min.css';
+import '../styles.css';
+import closeIcon from '@uswds/uswds/img/usa-icons/close.svg';
+import { NAV, FOOTER, URGENT, UPDATED, SEASON, BASE, fix, B } from '../lib/content.mjs';
+const { title, html, route = '', section = '' } = Astro.props;
+const path = Astro.url.pathname.slice(BASE.length) || '/';
+const bare = path.replace(/\/$/, '');
+const contentPage = bare !== '' && !['/search', '/feedback'].includes(bare);
+const SHORT = {'Meetings and Boards':'Meetings','Building and Development':'Building','Water Data':'Water data'};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href={B("/favicon.svg")} type="image/svg+xml">
+<title>{title ? `${title} | ` : ''}Pineview Water Systems (test site)</title>
+</head>
+<body data-route={route}>
+<a class="usa-skipnav" href="#main">Skip to main content</a>
+{URGENT && <div class="pv-bar pv-bar--urgent" role="region" aria-label="Urgent alert"><div class="grid-container"><p><strong>{URGENT.title}.</strong> {URGENT.body} {URGENT.link && <a href={B(URGENT.link[0])}>{URGENT.link[1]}</a>}</p></div></div>}
+<div class="testbar" role="note"><strong>Test site</strong> for gathering feedback on a redesign. The official site is still <a href="https://pineviewwater.com" target="_blank" rel="noopener">pineviewwater.com</a>, and forms here don’t submit.</div>
+<div class="usa-overlay"></div>
+<header class="usa-header usa-header--extended pv-header">
+  <div class="usa-navbar">
+    <div class="usa-logo"><a href={B("/")} title="Pineview Water Systems home"><img src="https://pineviewwater.com/wp-content/uploads/2015/10/pineview-water-logo.png?v=3" alt="Pineview Water Systems home" width="279" height="67"></a></div>
+    <a class="pv-emergency" href="tel:18017918688"><span>Emergency, 24 hours</span>(801) 791-8688</a>
+    <button type="button" class="usa-menu-btn">Menu</button>
+  </div>
+  <nav aria-label="Primary navigation" class="usa-nav">
+    <div class="usa-nav__inner">
+      <button type="button" class="usa-nav__close"><img src={closeIcon.src} role="img" alt="Close"></button>
+      <ul class="usa-nav__primary usa-accordion">
+        <li class="usa-nav__primary-item"><a class={`usa-nav__link${path === '/' ? ' usa-current' : ''}`} href={B("/")}><span>Home</span></a></li>
+        {NAV.map((n, i) => (
+          <li class="usa-nav__primary-item">
+            <button type="button" class={`usa-accordion__button usa-nav__link${n.t === section ? ' usa-current' : ''}`} aria-expanded="false" aria-controls={`nav-${i}`}><span>{SHORT[n.t] || n.t}</span></button>
+            <ul id={`nav-${i}`} class="usa-nav__submenu" hidden>
+              <li class="usa-nav__submenu-item"><a href={B(n.h)}>{n.t.charAt(0) + n.t.slice(1).toLowerCase()} overview</a></li>
+              {n.kids.map(k => <li class="usa-nav__submenu-item"><a href={B(k[1])}>{k[0]}</a></li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</header>
+{SEASON.bar && <div class="pv-bar" role="region" aria-label="Water season status"><div class="grid-container"><p>{SEASON.bar} <a href={B(SEASON.link)}>Read the end-of-season notice</a></p></div></div>}
+<main id="main" tabindex="-1" set:html={fix(html)}></main>
+{contentPage && <div class="grid-container pv-pagefoot">
+  <div class="pv-helpful" id="helpful"><span class="pv-helpful__q">Was this page helpful?</span><button type="button" class="pv-hbtn" data-h="yes">Yes</button><button type="button" class="pv-hbtn" data-h="no">No</button><span class="pv-helpful__msg" role="status"></span></div>
+  <p class="pv-updated">Page last updated {UPDATED}</p>
+</div>}
+<footer class="pv-footer" set:html={fix(FOOTER)}></footer>
+<button class="fbtab" type="button" aria-expanded="false" aria-controls="fbpanel">Give feedback</button>
+<div class="fbpanel" id="fbpanel" role="dialog" aria-labelledby="fbh">
+  <h2 id="fbh">Tell us about this page</h2>
+  <fieldset class="usa-fieldset"><legend class="usa-legend">Did you find what you came for?</legend>
+   <label><input type="radio" name="fbf" value="yes"> Yes</label><label><input type="radio" name="fbf" value="partly"> Partly</label><label><input type="radio" name="fbf" value="no"> No</label></fieldset>
+  <label class="usa-label" for="fbtext">What were you looking for? What would make it easier?</label>
+  <textarea class="usa-textarea" id="fbtext"></textarea>
+  <div class="row"><button class="usa-button" type="button" id="fbsend">Save feedback</button><a href="mailto:" id="fbmail">Email it instead</a><a href={B("/feedback/")}>See all feedback</a></div>
+  <p id="fbmsg"></p>
+</div>
+<script>
+import '@uswds/uswds';
+import { R, ctx, loadDiagram, fix } from '../lib/content.mjs';
+const route = document.body.dataset.route;
+const main = document.getElementById('main');
+function markSubnav(){
+  const here = location.pathname.replace(/\/$/,'') + location.search;
+  let best = null;
+  document.querySelectorAll('.usa-sidenav a').forEach(a => { const h = a.getAttribute('href').replace(/\/(\?|$)/,'$1'); if (h === here) best = a; });
+  if (!best) document.querySelectorAll('.usa-sidenav a').forEach(a => { if (!best && a.getAttribute('href').replace(/\/$/,'') === location.pathname.replace(/\/$/,'')) best = a; });
+  document.querySelectorAll('.usa-sidenav a.usa-current').forEach(a => a.classList.remove('usa-current'));
+  if (best) best.classList.add('usa-current');
+}
+window.rerender = () => {
+  if (!route) return;
+  const q = new URLSearchParams(location.search);
+  main.innerHTML = fix(R[route](q));
+  markSubnav();
+};
+window.setQ = (k, v) => {
+  const q = new URLSearchParams(location.search);
+  v ? q.set(k, v) : q.delete(k);
+  history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+  window.rerender();
+};
+if (route) window.rerender(); else markSubnav();
+const d = document.querySelector('[data-diagram]'); if (d) loadDiagram(d.dataset.diagram);
+document.querySelectorAll('.pv-hbtn').forEach(b => b.onclick = () => {
+  const v = b.dataset.h;
+  const all = JSON.parse(localStorage.getItem('pv-feedback') || '[]');
+  all.push({ at: new Date().toISOString(), page: location.pathname + location.search, found: v, text: '', layout: 'uswds', via: 'helpful' });
+  localStorage.setItem('pv-feedback', JSON.stringify(all));
+  const box = document.getElementById('helpful');
+  box.querySelectorAll('button').forEach(x => x.hidden = true);
+  box.querySelector('.pv-helpful__msg').textContent = v === 'yes' ? 'Thanks for letting us know.' : 'Sorry about that. Tell us what was missing in the feedback box.';
+  if (v === 'no') { document.querySelector('.fbtab').click(); document.getElementById('fbtext').focus(); }
+});
+document.getElementById('fbmail').onclick = e => {
+  const f = (document.querySelector('input[name=fbf]:checked') || {}).value || 'not answered';
+  const t = document.getElementById('fbtext').value.trim();
+  const subj = 'Website feedback: ' + (document.title.split(' | ')[0] || 'Home');
+  const body = ['Page: ' + location.href, 'Found what I came for: ' + f, '', t || '(write your comment here)'].join(String.fromCharCode(10));
+  e.currentTarget.href = 'mailto:?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+};
+const fbp = document.getElementById('fbpanel'), fbb = document.querySelector('.fbtab');
+fbb.onclick = () => { fbp.classList.toggle('open'); fbb.setAttribute('aria-expanded', fbp.classList.contains('open')); document.getElementById('fbmsg').textContent=''; };
+document.getElementById('fbsend').onclick = () => {
+  const t = document.getElementById('fbtext'); const f = (document.querySelector('input[name=fbf]:checked') || {}).value || '';
+  if (!f && !t.value.trim()) { document.getElementById('fbmsg').textContent = 'Choose an answer or write a comment, then save.'; return; }
+  const all = JSON.parse(localStorage.getItem('pv-feedback') || '[]');
+  all.push({ at: new Date().toISOString(), page: location.pathname + location.search, found: f, text: t.value.trim(), layout: 'uswds' });
+  localStorage.setItem('pv-feedback', JSON.stringify(all));
+  t.value=''; document.querySelectorAll('input[name=fbf]').forEach(x => x.checked = false);
+  document.getElementById('fbmsg').textContent = 'Feedback saved. Thank you.';
+};
+</script>
+</body>
+</html>
