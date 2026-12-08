@@ -155,14 +155,19 @@ const NEWSIMG={'wbecd-hearing':IMG.hearing2,'socd-hearing':IMG.hearing,'outage-m
 export const FOOTER=`
 <div class="grid-container">
  <div class="pv-fgrid">
-  <div><a class="flogo" href="/"><img src="https://pineviewwater.com/wp-content/uploads/2015/10/pineview-water-logo.png?v=3" alt="Pineview Water Systems home" width="279" height="67"></a>
-   <p>Secondary irrigation water for the Ogden River Water Users’ Association, South Ogden Conservation District and Weber-Box Elder Conservation District.</p></div>
-  <nav aria-label="Footer"><h2>Pages</h2><a href="/residents">Residents</a><a href="/meetings">Meetings and boards</a><a href="/development">Building and development</a><a href="/water-data">Water data</a><a href="/news">News</a><a href="/forms">Forms</a><a href="/site-map">Site map</a><a href="/contact">Report a problem</a></nav>
-  <div><h2>Contact</h2>
-   <p>471 West 2nd Street, Ogden, UT 84404<br>Monday to Thursday, 7 am to 5 pm</p>
-   <p>Office <a href="tel:18016216555">(801) 621-6555</a><br>Emergency <a href="tel:18017918688">(801) 791-8688</a><br><a href="mailto:support@pineviewwater.com">support@pineviewwater.com</a><br><a href="${FB}" target="_blank" rel="noopener">Facebook</a></p></div>
+  <div class="pv-fabout"><a class="flogo" href="/"><img src="https://pineviewwater.com/wp-content/uploads/2015/10/pineview-water-logo.png?v=3" alt="Pineview Water Systems home" width="279" height="67" referrerpolicy="no-referrer"></a>
+   <p>Secondary irrigation water for the Ogden River Water Users’ Association, South Ogden Conservation District and Weber-Box Elder Conservation District.</p>
+   <a class="pv-fb" href="${FB}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.7c0-.5.3-.7 1-.7z"/></svg><span>Follow us on Facebook</span></a></div>
+  <nav aria-label="Residents links"><h2>Residents</h2><a href="/residents/meters">Meter portal login</a><a href="/residents/outage">Water outage map</a><a href="/residents/watering">Watering restrictions</a><a href="/residents/conservation">Conservation tips</a><a href="/residents/safety">Secondary water safety</a></nav>
+  <nav aria-label="District links"><h2>Districts and meetings</h2><a href="/meetings">Agendas and minutes</a><a href="/meetings/orwua">Ogden River Water Users’ Assn.</a><a href="/meetings/socd">South Ogden Conservation District</a><a href="/meetings/wbecd">Weber-Box Elder Conservation District</a><a href="/news">News and notices</a></nav>
+  <nav aria-label="More links"><h2>Building and more</h2><a href="/development/connections">Service connections</a><a href="/development/design-standards">Design standards</a><a href="/water-data">Water data</a><a href="/forms">Forms and petitions</a><a href="/site-map">Site map</a></nav>
+  <div class="pv-fcontact"><h2>Contact</h2>
+   <p>471 West 2nd Street<br>Ogden, UT 84404</p>
+   <p>Monday to Thursday<br>7 am to 5 pm</p>
+   <p>Office <a href="tel:18016216555">(801) 621-6555</a><br>Emergency <a href="tel:18017918688">(801) 791-8688</a><br><a href="mailto:support@pineviewwater.com">support@pineviewwater.com</a></p>
+   <p><a href="/contact">Report a problem</a></p></div>
  </div>
- <p class="legal">Pineview Water Systems. This is a test design; the official site is pineviewwater.com.</p>
+ <div class="legal"><span>© 2026 Pineview Water Systems</span><span>Test design for feedback. The official site is pineviewwater.com.</span></div>
 </div>`;
 
 export function docs(list){return `<ul class="files">${list.map(([t,u,ft,size])=>{const ext=ft||((u.match(/\.(pdf|xlsx|png|jpg)(\?|$)/i)||[])[1]||'').toUpperCase();const internal=u.startsWith('/')&&!u.startsWith('//');const meta=ext&&ext!='FORM'?`${ext}${size?', '+size:''}`:(internal?'':'link');return `<li><a href="${u}"${internal?'':' target="_blank" rel="noopener"'}>${internal?'':ic(ext=='XLSX'?'chart':'doc')}<span>${t}${meta?` <small>(${meta})</small>`:''}</span></a></li>`}).join('')}</ul>`}
@@ -179,7 +184,7 @@ export function page(crumb,title,intro,body,sec,extra,opts={}){
  const bc=`<nav class="usa-breadcrumb" aria-label="Breadcrumbs"><ol class="usa-breadcrumb__list"><li class="usa-breadcrumb__list-item"><a class="usa-breadcrumb__link" href="/"><span>Home</span></a></li>${crumb.map(c=>`<li class="usa-breadcrumb__list-item"><a class="usa-breadcrumb__link" href="${c[1]}"><span>${c[0]}</span></a></li>`).join('')}<li class="usa-breadcrumb__list-item usa-current" aria-current="page"><span>${title.replace(/<[^>]+>/g,'')}</span></li></ol></nav>`;
  const rel=RELATED[sec||'']||RELATED[''];
  const rail=`<aside class="pv-rail" aria-label="Related">${toc?`<div class="pv-toc"><aside class="usa-in-page-nav" data-title-text="On this page" data-title-heading-level="h2" data-scroll-offset="0" data-root-margin="0px 0px 0px 0px" data-threshold="1" data-heading-elements="h2" data-main-content-selector=".pv-prose"></aside></div>`:''}<div class="pv-related"><h2>Related</h2><ul>${rel.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>${CONTACT}</aside>`;
- return `<div class="pv-phead"><div class="grid-container">${bc}<h1>${title}</h1>${intro?`<p class="usa-intro">${intro}</p>`:''}</div></div>
+ return `<div class="pv-phead pv-phead--photo"><img class="pv-phead__img" src="${IMG.lake}" alt="" referrerpolicy="no-referrer"><div class="grid-container">${bc}<h1>${title}</h1>${intro?`<p class="usa-intro">${intro}</p>`:''}</div></div>
  <div class="grid-container pv-pbody"><div class="pv-layout${side?' has-side':''}">${side?`<aside class="pv-side">${side}</aside>`:''}<div class="usa-prose pv-prose">${body}</div>${rail}</div></div>`}
 const RELATED={
  '':[["Check for a water outage","/residents/outage"],["Get your meter portal login","/residents/meters"],["Find agendas and minutes","/meetings"],["Read news and notices","/news"]],
@@ -194,7 +199,7 @@ const REQUESTS=[
  ["Check for a water outage","Search your address on the outage map","/residents/outage","alert"],
  ["Get your meter portal login","Email the meter team, then follow the Waterscope guides","/residents/meters","meter"],
  ["See the watering schedule","2026 restrictions and season dates","/residents/watering","drop"],
- ["Find agendas and minutes","All three boards, filtered by district","/meetings","cal"],
+ ["Find agendas and minutes","All three boards in one place","/meetings","cal"],
  ["Apply for a new connection","Permits, fees and master valve rules","/development/connections","valve"],
  ["Download a petition or form","Inclusion, exclusion and employment","/forms","doc"],
  ["Look up reservoir and canal levels","Live diagrams and data workbooks","/water-data","chart"],
@@ -231,21 +236,21 @@ export const R={};
 const MTASKS=[["Outage map","/residents/outage","alert"],["Meter portal","/residents/meters","meter"],["Watering schedule","/residents/watering","drop"],["Agendas and minutes","/meetings","cal"],["Call emergency","tel:18017918688","phone"],["Contact us","/contact","mail"]];
 R['']=()=>`
 <nav class="pv-mtasks" aria-label="Top tasks"><ul>${MTASKS.map(([t,h,i])=>`<li><a href="${h}"${h.startsWith('tel:')?' class="em"':''}>${ic(i)}<span>${t}</span></a></li>`).join('')}</ul></nav>
-<section class="pv-hero"><div class="pv-hero__grid"><div class="pv-hero__box">
+<section class="pv-hero pv-hero--photo"><img class="pv-hero__img" src="${IMG.lake}" alt="" referrerpolicy="no-referrer" fetchpriority="high"><div class="pv-hero__grid"><div class="pv-hero__box">
  <h1>What can we help you find?</h1>
  <form class="usa-search usa-search--big" role="search" action="/search/"><label class="usa-sr-only" for="homeq">Search the site</label><input class="usa-input" id="homeq" type="search" name="q" placeholder="Search for meters, minutes, outages…"><button class="usa-button" type="submit"><span class="usa-search__submit-text">Search</span></button></form>
  <dl class="pv-facts" aria-label="Quick facts"><div><dt>Office hours</dt><dd>Monday to Thursday, 7 am to 5 pm</dd></div><div><dt>Office phone</dt><dd><a href="tel:18016216555">(801) 621-6555</a></dd></div><div><dt>Office</dt><dd>471 West 2nd Street, Ogden</dd></div></dl>
 </div>
 </div></section>
 <section class="grid-container pv-tasks" aria-labelledby="tasksh"><h2 id="tasksh">I want to…</h2>
- <ul>${REQUESTS.map(([t,s,h,i])=>`<li><a href="${h}">${ic(i)}<span>${t}</span></a></li>`).join('')}</ul></section>
-<section class="grid-container pv-home"><div class="pv-home__grid">
- <div class="pv-home__news"><div class="pv-sechead"><h2>News and notices</h2><a class="usa-link" href="/news">All news</a></div>${notices(NOTICES.slice(0,4))}</div>
- <div class="pv-home__meet"><h2 class="pv-h2">Upcoming meetings</h2>
-  <ul class="pv-events"><li><a href="/news/socd-hearing"><span class="chip"><b>Dec</b>15</span><span><strong>South Ogden public hearing</strong><small>2027 budget, 6:00 pm</small></span></a></li><li><a href="/news/wbecd-hearing"><span class="chip"><b>Dec</b>15</span><span><strong>Weber-Box Elder public hearing</strong><small>2027 budget, 7:00 pm</small></span></a></li><li><a href="/meetings?show=agendas"><span class="chip"><b>All</b>3</span><span><strong>Find December agendas</strong><small>All three boards</small></span></a></li></ul></div>
- <div class="pv-home__help"><h2 class="pv-h2">Contact</h2><p><b>Office</b> <a href="tel:18016216555">(801) 621-6555</a><br>Monday to Thursday, 7 am to 5 pm<br>471 West 2nd Street, Ogden</p><p><b>Emergency, 24 hours</b> <a href="tel:18017918688">(801) 791-8688</a></p><p><a href="mailto:support@pineviewwater.com">support@pineviewwater.com</a></p>
+ <ul>${REQUESTS.map(([t,s,h,i])=>`<li><a href="${h}"><span class="pv-task__ic">${ic(i)}</span><span class="pv-task__tx"><b>${t}</b><small>${s}</small></span></a></li>`).join('')}</ul></section>
+<section class="pv-band"><div class="grid-container pv-home"><div class="pv-home__grid">
+ <div class="pv-home__news"><div class="pv-sechead"><h2>News and notices</h2><a class="usa-link" href="/news">All news</a></div><ul class="pv-newslist">${NOTICES.slice(0,4).map(n=>`<li><a href="/news/${n.id}"><span class="pv-newslist__tx"><time datetime="${n.date}">${fmt(n.date)}</time><b>${n.title}</b><small>${n.sum}</small></span>${NEWSIMG[n.id]?`<img src="${NEWSIMG[n.id]}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</a></li>`).join('')}</ul></div>
+ <div class="pv-home__meet"><div class="pv-sechead"><h2>Upcoming meetings</h2><a class="usa-link" href="/meetings">All meetings</a></div>
+  <ul class="pv-events"><li><a href="/news/socd-hearing"><span class="chip d-socd"><b>Dec</b>15</span><span><strong>South Ogden public hearing</strong><small>2027 budget hearing, 6:00 pm, district office</small></span></a></li><li><a href="/news/wbecd-hearing"><span class="chip d-wbecd"><b>Dec</b>15</span><span><strong>Weber-Box Elder public hearing</strong><small>2027 budget hearing, 7:00 pm, district office</small></span></a></li><li><a href="/meetings?show=agendas"><span class="chip"><b>All</b>3</span><span><strong>Find December agendas</strong><small>All three boards</small></span></a></li></ul></div>
+ <div class="pv-home__help"><div class="pv-sechead"><h2>Contact us</h2></div><p><b>Office</b> <a href="tel:18016216555">(801) 621-6555</a><br>Monday to Thursday, 7 am to 5 pm<br>471 West 2nd Street, Ogden</p><p><b>Emergency, 24 hours</b> <a href="tel:18017918688">(801) 791-8688</a></p><p><a href="mailto:support@pineviewwater.com">support@pineviewwater.com</a></p>
   <div class="pv-warning"><p class="pv-warning__h">Secondary water is untreated.</p><p>Never drink it or use it in pools. <a href="/residents/safety">Read the safety notice</a></p></div></div>
-</div></section>`;
+</div></div></section>`;
 /* Residents */
 R['residents']=()=>page([],"Residents","Help for secondary water customers: meters, watering, outages and safety.",seasonLine()+linklist([
  ["Get your meter portal login","Request your login and read the Waterscope guides","/residents/meters","meter"],["Check the watering schedule","The 2026 schedule and when the season ends","/residents/watering","drop"],["Check for a water outage","Search your address on the outage map","/residents/outage","alert"],["Get water-saving tips","Slow the Flow, rebates and watering times","/residents/conservation","leaf"],["Read the safety notice","Why you should never drink secondary water","/residents/safety","alert"],["Read the meter project Q&A","Questions and answers about the new meters","/news/meter-project","valve"],["See when the season ends","Water was turned off September 15","/news/end-of-season","cal"],["Apply for a connection or fix a master valve","Permits, fees, repairs and pumps","/development/connections","valve"]]),"Residents");
