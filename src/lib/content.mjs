@@ -357,8 +357,7 @@ R['contact']=()=>page([["About","/about"]],"Contact us","Find the right person f
 <tr><th scope="row">Request a meeting accommodation (ADA)</th><td>Tamera Martinson, <a href="tel:18016224348">(801) 622-4348</a>, at least three working days ahead</td></tr>
 <tr><th scope="row">Report a problem or ask anything else</th><td><a href="tel:18016216555">(801) 621-6555</a>, Monday to Thursday, 7 am to 5 pm, or <a href="mailto:support@pineviewwater.com">support@pineviewwater.com</a></td></tr>
 </tbody></table>
-<h2>Office</h2><p>471 West 2nd Street, Ogden, UT 84404 (<a href="https://maps.google.com/?q=471+West+2nd+Street+Ogden+UT+84404" target="_blank" rel="noopener">map</a>)<br>Monday to Thursday, 7 am to 5 pm</p>
-<p>Outages, notices and season updates are posted first on <a href="${FB}" target="_blank" rel="noopener">Facebook</a>.</p>`,"About");
+<h2>Office</h2><p>471 West 2nd Street, Ogden, UT 84404 (<a href="https://maps.google.com/?q=471+West+2nd+Street+Ogden+UT+84404" target="_blank" rel="noopener">map</a>)<br>Monday to Thursday, 7 am to 5 pm</p>`,"About");
 
 R['employment']=()=>{
  const t=(n,l,type='text')=>`<div><label for="${n}">${l}</label><input type="${type}" id="${n}" name="${n}"></div>`;
