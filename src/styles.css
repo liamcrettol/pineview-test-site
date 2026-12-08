@@ -481,7 +481,7 @@ table.t thead th{background:var(--pv-band);font-weight:700}
   .pv-header .usa-nav__primary>.usa-nav__primary-item>a::after,.pv-header .usa-nav__primary>.usa-nav__primary-item>button::after{
     content:"";display:block;position:absolute;left:20px;right:20px;bottom:0;height:4px;border-radius:0;background:transparent!important}
   .pv-header .usa-nav__primary>.usa-nav__primary-item:first-child>a::after{left:0}
-  .pv-header .usa-nav__primary>.usa-nav__primary-item>.usa-current::after{background:var(--pv-green)!important}
+  .pv-header .usa-nav__primary>.usa-nav__primary-item>.usa-current{color:var(--pv-blue)}
   .pv-header .usa-nav__primary>.usa-nav__primary-item>a:hover,.pv-header .usa-nav__primary>.usa-nav__primary-item>button:hover,.pv-header .usa-nav__primary>.usa-nav__primary-item>button[aria-expanded=true]{color:var(--pv-blue);background:none}
   .pv-header .usa-nav__primary>.usa-nav__primary-item>a:hover::after,.pv-header .usa-nav__primary>.usa-nav__primary-item>button:hover::after,.pv-header .usa-nav__primary>.usa-nav__primary-item>button[aria-expanded=true]::after{background:var(--pv-blue)!important}
   .pv-header .usa-nav__primary>.usa-nav__primary-item>a:focus-visible,.pv-header .usa-nav__primary>.usa-nav__primary-item>button:focus-visible{outline:3px solid #2491ff;outline-offset:-3px}
@@ -564,8 +564,8 @@ h1,h2,h3{letter-spacing:-.015em}
 .pv-hero--photo .pv-facts dt{color:#c9d6e3}
 .pv-hero--photo .pv-facts dd,.pv-hero--photo .pv-facts a{color:#fff}
 /* section headers: short green rule above */
-.pv-tasks>h2,.pv-sechead h2{font-size:1.75rem;font-weight:800;margin:0 0 1.1rem;position:relative;padding-top:.9rem}
-.pv-tasks>h2::before,.pv-sechead h2::before{content:"";position:absolute;top:0;left:0;width:3rem;height:4px;background:var(--green)}
+.pv-tasks>h2,.pv-sechead h2{font-size:1.75rem;font-weight:800;margin:0 0 1.1rem;position:relative;padding-top:0}
+.pv-tasks>h2::before,.pv-sechead h2::before{content:none}
 .pv-sechead{align-items:flex-end;margin-bottom:.25rem}
 .pv-sechead h2{margin-bottom:.9rem}
 .pv-sechead .usa-link{font-weight:700;color:var(--blue);text-decoration:none;margin-bottom:1rem;white-space:nowrap}
