@@ -27,7 +27,7 @@ const SHORT = {'Meetings and Boards':'Meetings','Building and Development':'Buil
 <header class="usa-header usa-header--extended pv-header">
   <div class="usa-navbar">
     <div class="usa-logo"><a href={B("/")} title="Pineview Water Systems home"><img src="https://pineviewwater.com/wp-content/uploads/2015/10/pineview-water-logo.png?v=3" alt="Pineview Water Systems home" width="279" height="67"></a></div>
-    <a class="pv-emergency" href="tel:18017918688"><span>Emergency, 24 hours</span>(801) 791-8688</a>
+    <a class="pv-emergency" href="tel:18017918688"><span class="pv-emergency__label">24-hour emergency</span><span class="pv-emergency__num">(801) 791-8688</span></a>
     <button type="button" class="usa-menu-btn">Menu</button>
   </div>
   <nav aria-label="Primary navigation" class="usa-nav">
@@ -38,10 +38,18 @@ const SHORT = {'Meetings and Boards':'Meetings','Building and Development':'Buil
         {NAV.map((n, i) => (
           <li class="usa-nav__primary-item">
             <button type="button" class={`usa-accordion__button usa-nav__link${n.t === section ? ' usa-current' : ''}`} aria-expanded="false" aria-controls={`nav-${i}`}><span>{SHORT[n.t] || n.t}</span></button>
-            <ul id={`nav-${i}`} class="usa-nav__submenu" hidden>
-              <li class="usa-nav__submenu-item"><a href={B(n.h)}>{n.t.charAt(0) + n.t.slice(1).toLowerCase()} overview</a></li>
-              {n.kids.map(k => <li class="usa-nav__submenu-item"><a href={B(k[1])}>{k[0]}</a></li>)}
-            </ul>
+            <div id={`nav-${i}`} class="pv-mega" hidden>
+              <div class="pv-mega__in">
+                <div class="pv-mega__head">
+                  <p class="pv-mega__title">{n.t.charAt(0) + n.t.slice(1).toLowerCase()}</p>
+                  <a class="pv-mega__all" href={B(n.h)}>{n.t.charAt(0) + n.t.slice(1).toLowerCase()} overview</a>
+                </div>
+                <ul class="pv-mega__list">
+                  <li class="pv-mega__mobile-all"><a href={B(n.h)}>{n.t.charAt(0) + n.t.slice(1).toLowerCase()} overview</a></li>
+                  {n.kids.map(k => <li><a href={B(k[1])}>{k[0]}</a></li>)}
+                </ul>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
