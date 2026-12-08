@@ -113,7 +113,7 @@ export const SEASON={
   link:"/news/end-of-season", linkText:"Read the end-of-season notice",
   title:"The 2026 water season has ended",body:"Secondary water was turned off on September 15. Leave your master valve open over the winter, then close it before the season starts again, around April 1."};
 const seasonLine=()=>`<p class="pv-seasonline"><b>Water season:</b> ${SEASON.status}. ${SEASON.note} <a href="${SEASON.link}">${SEASON.linkText}</a></p>`;
-const seasonPanel=()=>`<aside class="pv-season${SEASON.on?' is-on':''}" aria-label="Water season"><p class="pv-season__label">Water season</p><p class="pv-season__status">${SEASON.status}</p><p class="pv-season__note">${SEASON.note}</p><a class="pv-season__link" href="${SEASON.link}">${SEASON.linkText}</a></aside>`;
+const seasonPanel=()=>`<aside class="pv-season${SEASON.on?' is-on':''}" aria-label="Water season"><p class="pv-season__label">Water season</p><p class="pv-season__status">${SEASON.status}</p><a class="pv-season__link" href="${SEASON.link}" aria-label="${SEASON.linkText}">Read the notice</a></aside>`;
 
 /* urgent alert: set to an object to show a red banner on every page, or null to hide it.
    Example: {title:"Water outage in West Haven",body:"Crews expect water back by 4 pm today.",link:["/residents/outage","See the outage map"]} */
