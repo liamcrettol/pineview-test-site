@@ -2,7 +2,7 @@
 import '@uswds/uswds/css/uswds.min.css';
 import '../styles.css';
 import closeIcon from '@uswds/uswds/img/usa-icons/close.svg';
-import { NAV, FOOTER, URGENT, UPDATED, SEASON, BASE, fix, B } from '../lib/content.mjs';
+import { NAV, FOOTER, URGENT, UPDATED, BASE, fix, B } from '../lib/content.mjs';
 const { title, html, route = '', section = '' } = Astro.props;
 const path = Astro.url.pathname.slice(BASE.length) || '/';
 const bare = path.replace(/\/$/, '');
@@ -56,7 +56,6 @@ const SHORT = {'Meetings and Boards':'Meetings','Building and Development':'Buil
     </div>
   </nav>
 </header>
-{SEASON.bar && <div class="pv-bar" role="region" aria-label="Water season status"><div class="grid-container"><p>{SEASON.bar} <a href={B(SEASON.link)}>Read the end-of-season notice</a></p></div></div>}
 <main id="main" tabindex="-1" set:html={fix(html)}></main>
 {contentPage && <div class="grid-container pv-pagefoot">
   <div class="pv-helpful" id="helpful"><span class="pv-helpful__q">Was this page helpful?</span><button type="button" class="pv-hbtn" data-h="yes">Yes</button><button type="button" class="pv-hbtn" data-h="no">No</button><span class="pv-helpful__msg" role="status"></span></div>

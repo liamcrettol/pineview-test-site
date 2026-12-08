@@ -106,7 +106,14 @@ export const WATER=[
 
 
 /* season banner: edit these when the season changes */
-export const SEASON={bar:"Water season: off until about April 1. Leave your master valve open over winter.",link:"/news/end-of-season",title:"The 2026 water season has ended",body:"Secondary water was turned off on September 15. Leave your master valve open over the winter, then close it before the season starts again, around April 1."};
+export const SEASON={
+  on:false,                                   // true during the irrigation season, false over winter
+  status:"Off until about April 1",           // big line, e.g. "On until September 15"
+  note:"Leave your master valve open over winter.",
+  link:"/news/end-of-season", linkText:"Read the end-of-season notice",
+  title:"The 2026 water season has ended",body:"Secondary water was turned off on September 15. Leave your master valve open over the winter, then close it before the season starts again, around April 1."};
+const seasonLine=()=>`<p class="pv-seasonline"><b>Water season:</b> ${SEASON.status}. ${SEASON.note} <a href="${SEASON.link}">${SEASON.linkText}</a></p>`;
+const seasonPanel=()=>`<aside class="pv-season${SEASON.on?' is-on':''}" aria-label="Water season"><p class="pv-season__label">Water season</p><p class="pv-season__status">${SEASON.status}</p><p class="pv-season__note">${SEASON.note}</p><a class="pv-season__link" href="${SEASON.link}">${SEASON.linkText}</a></aside>`;
 
 /* urgent alert: set to an object to show a red banner on every page, or null to hide it.
    Example: {title:"Water outage in West Haven",body:"Crews expect water back by 4 pm today.",link:["/residents/outage","See the outage map"]} */
@@ -224,11 +231,12 @@ export const R={};
 const MTASKS=[["Outage map","/residents/outage","alert"],["Meter portal","/residents/meters","meter"],["Watering schedule","/residents/watering","drop"],["Agendas and minutes","/meetings","cal"],["Call emergency","tel:18017918688","phone"],["Contact us","/contact","mail"]];
 R['']=()=>`
 <nav class="pv-mtasks" aria-label="Top tasks"><ul>${MTASKS.map(([t,h,i])=>`<li><a href="${h}"${h.startsWith('tel:')?' class="em"':''}>${ic(i)}<span>${t}</span></a></li>`).join('')}</ul></nav>
-<section class="pv-hero"><div class="grid-container pv-hero__grid"><div class="pv-hero__box">
+<section class="pv-hero"><div class="pv-hero__grid"><div class="pv-hero__box">
  <h1>What can we help you find?</h1>
  <form class="usa-search usa-search--big" role="search" action="/search/"><label class="usa-sr-only" for="homeq">Search the site</label><input class="usa-input" id="homeq" type="search" name="q" placeholder="Search for meters, minutes, outages…"><button class="usa-button" type="submit"><span class="usa-search__submit-text">Search</span></button></form>
+ <dl class="pv-facts" aria-label="Quick facts"><div><dt>Office hours</dt><dd>Monday to Thursday, 7 am to 5 pm</dd></div><div><dt>Office phone</dt><dd><a href="tel:18016216555">(801) 621-6555</a></dd></div><div><dt>Office</dt><dd>471 West 2nd Street, Ogden</dd></div></dl>
 </div>
-<dl class="pv-facts" aria-label="Quick facts"><div><dt>Office hours</dt><dd>Monday to Thursday, 7 am to 5 pm</dd></div><div><dt>Office phone</dt><dd><a href="tel:18016216555">(801) 621-6555</a></dd></div><div><dt>Emergency, 24 hours</dt><dd><a href="tel:18017918688">(801) 791-8688</a></dd></div><div><dt>Office</dt><dd>471 West 2nd Street, Ogden</dd></div></dl>
+${seasonPanel()}
 </div></section>
 <section class="grid-container pv-tasks" aria-labelledby="tasksh"><h2 id="tasksh">I want to…</h2>
  <ul>${REQUESTS.map(([t,s,h,i])=>`<li><a href="${h}">${ic(i)}<span>${t}</span></a></li>`).join('')}</ul></section>
@@ -240,10 +248,10 @@ R['']=()=>`
   <div class="pv-warning"><p class="pv-warning__h">Secondary water is untreated.</p><p>Never drink it or use it in pools. <a href="/residents/safety">Read the safety notice</a></p></div></div>
 </div></section>`;
 /* Residents */
-R['residents']=()=>page([],"Residents","Help for secondary water customers: meters, watering, outages and safety.",linklist([
+R['residents']=()=>page([],"Residents","Help for secondary water customers: meters, watering, outages and safety.",seasonLine()+linklist([
  ["Get your meter portal login","Request your login and read the Waterscope guides","/residents/meters","meter"],["Check the watering schedule","The 2026 schedule and when the season ends","/residents/watering","drop"],["Check for a water outage","Search your address on the outage map","/residents/outage","alert"],["Get water-saving tips","Slow the Flow, rebates and watering times","/residents/conservation","leaf"],["Read the safety notice","Why you should never drink secondary water","/residents/safety","alert"],["Read the meter project Q&A","Questions and answers about the new meters","/news/meter-project","valve"],["See when the season ends","Water was turned off September 15","/news/end-of-season","cal"],["Apply for a connection or fix a master valve","Permits, fees, repairs and pumps","/development/connections","valve"]]),"Residents");
 R['meters']=()=>page([["Residents","/residents"]],"Meter information",null,METER_BODY+`<h2>About the meter project</h2><p>Read the <a href="/news/meter-project">meter project questions and answers</a>.</p>`,"Residents");
-R['watering']=()=>page([["Residents","/residents"]],"Watering restrictions","Avoid evaporation: don’t water between 10 am and 6 pm.",`<h2>2026 watering restrictions</h2>${NOTICES.find(n=>n.id=='watering-restrictions').body()}<h2>End of water season</h2>${NOTICES.find(n=>n.id=='end-of-season').body()}<p>See also the state’s <a href="https://conservewater.utah.gov/weekly-lawn-watering-guide/" target="_blank" rel="noopener">weekly lawn watering guide</a>.</p>`,"Residents");
+R['watering']=()=>page([["Residents","/residents"]],"Watering restrictions","Avoid evaporation: don’t water between 10 am and 6 pm.",`${seasonLine()}<h2>2026 watering restrictions</h2>${NOTICES.find(n=>n.id=='watering-restrictions').body()}<h2>End of water season</h2>${NOTICES.find(n=>n.id=='end-of-season').body()}<p>See also the state’s <a href="https://conservewater.utah.gov/weekly-lawn-watering-guide/" target="_blank" rel="noopener">weekly lawn watering guide</a>.</p>`,"Residents");
 R['outage']=()=>page([["Residents","/residents"]],"Water outage map",null,OUTAGE_BODY+`<p>For a water emergency after hours, call <a href="tel:18017918688">(801) 791-8688</a>.</p>`,"Residents");
 R['conservation']=()=>page([["Residents","/residents"]],"Conservation tips",null,`<p><a href="http://www.slowtheflow.org/" target="_blank" rel="noopener"><img src="${U("2026/05/Slow-the-Flow.png")}" alt="Slow the Flow" style="max-width:340px"></a></p>
 <ul><li>Use a broom instead of a hose</li><li>Cover bare soil with a layer of mulch</li><li>Place a shut-off nozzle at the end of your hose</li><li>Adjust your watering schedule to the season</li></ul>
