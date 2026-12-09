@@ -684,3 +684,5 @@ h1,h2,h3{letter-spacing:-.015em}
   .pv-mapwrap{grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:2.5rem;align-items:start}
   .pv-map iframe{height:calc(100vh - 260px);min-height:560px}
 }
+/* no focus box after a mouse click; keyboard users still get the outline */
+.pv-header a:focus:not(:focus-visible),.pv-header button:focus:not(:focus-visible),.pv-mega a:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
