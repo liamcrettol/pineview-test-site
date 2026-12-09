@@ -752,3 +752,14 @@ h1,h2,h3{letter-spacing:-.015em}
 /* no focus outline after a mouse click or tap, anywhere. Keyboard (Tab) users still get one. */
 :focus:not(:focus-visible),a:focus:not(:focus-visible),button:focus:not(:focus-visible),input:focus:not(:focus-visible),summary:focus:not(:focus-visible),[tabindex]:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 a,button{-webkit-tap-highlight-color:transparent}
+/* hover, v3: rows light up instead of underlining like plain links.
+   Wix: Hover "Background color" on the list item (#eef3f8) + text color to blue, 150ms. */
+.pv-related a:hover,.usa-sidenav a:hover,.pv-extra a:hover,.pv-links a:hover,.files a:hover,.pv-footer nav a:hover,.pv-fcontact a:hover,
+.usa-collection__heading a:hover,.pv-events a:hover,.wdgroup a:hover,.searchres a:hover,.pv-sechead a:hover,.pv-jump a:hover,.usa-breadcrumb__link:hover,
+.pv-mega__list a:hover,.pv-newslist a:hover,.pv-newslist a:hover b,.pv-events a:hover strong,.pv-links a:hover b,.searchres a:hover b,
+.usa-in-page-nav__link:hover,.pv-side__title a:hover,.pv-sechead .usa-link:hover,.pv-facts dd a:hover,.pv-mega__all:hover{text-decoration:none!important}
+.pv-related a,.pv-links a,.files a,.pv-newslist a,.pv-events a,.wdgroup a,.searchres a,.pv-extra a{margin-left:-.6rem;margin-right:-.6rem;padding-left:.6rem!important;padding-right:.6rem!important;border-radius:3px;transition:background-color var(--t-quick) ease-out,color var(--t-quick) ease-out}
+.pv-related a:hover,.pv-links a:hover,.files a:hover,.pv-newslist a:hover,.pv-events a:hover,.wdgroup a:hover,.searchres a:hover,.pv-extra a:hover,
+.usa-sidenav a:hover,.pv-mega__list a:hover{background:#eef3f8!important}
+.usa-sidenav a:hover{padding-left:1rem}
+.pv-newslist a:hover b,.pv-events a:hover strong,.pv-links a:hover b{color:var(--blue-d,#005a8f)}
