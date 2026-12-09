@@ -769,3 +769,4 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* hero fade: dark behind the search block, photo clear from the middle on */
 .pv-hero--photo::before{background:linear-gradient(90deg,rgba(6,24,42,.92) 0%,rgba(6,24,42,.86) 42%,rgba(6,24,42,.25) 72%,rgba(6,24,42,.25) 100%)}
 @media (max-width:63.99em){.pv-hero--photo::before{background:linear-gradient(90deg,rgba(6,24,42,.88) 0%,rgba(6,24,42,.6) 100%)}}
+.pv-hero--photo .pv-facts{max-width:46rem}
