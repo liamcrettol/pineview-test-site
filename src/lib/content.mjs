@@ -289,8 +289,9 @@ R['meetings']=q=>{
  return page([],"Meetings and boards","Agendas, minutes, meeting schedules and board members for all three districts.",`<div style="max-width:none">${body}</div>`,null)};
 R['district']=(q,k)=>{const e=ENT[k];if(!e)return R['404']();
  const extra=`<h2 style="margin-top:18px">Districts</h2>${Object.entries(ENT).map(([kk,ee])=>`<a class="${kk==k?'on':''}" href="/meetings/${kk}">${ee.name}</a>`).join('')}`;
+ const DL={orwua:[1034,194],socd:[1052,194],wbecd:[1122,194]}[k];
  return page([["Meetings and boards","/meetings"]],e.name,e.about,
- `${e.hearing?`<p class="pv-note"><b>Public hearing, Dec 15:</b> <a href="/news/${e.hearing}">2027 budget and proposed fee increases</a>.</p>`:''}
+ `${DL?`<img class="pv-dlogo" src="/logo-${k}.webp" alt="${e.name} logo" width="${DL[0]}" height="${DL[1]}">`:''}${e.hearing?`<p class="pv-note"><b>Public hearing, Dec 15:</b> <a href="/news/${e.hearing}">2027 budget and proposed fee increases</a>.</p>`:''}
  <h2>Meetings</h2>${docs([[e.agenda[0],e.agenda[1]],[e.schedule[0],e.schedule[1]],["Latest minutes: "+e.minutes[e.minutes.length-1][0],U(e.minutes[e.minutes.length-1][1])]])}<p><a href="/meetings?e=${k}&show=minutes">All ${e.short} minutes for 2026</a></p>
  ${e.rules?`<h2>Rules and regulations</h2>${docs([["Rules and Regulations for the Use of Pineview Water",e.rules]])}`:''}
  <h2>Board</h2>${boardBlock(k,e).replace(/<h3>.*?<\/h3>/,'')}

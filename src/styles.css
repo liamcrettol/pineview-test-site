@@ -686,3 +686,5 @@ h1,h2,h3{letter-spacing:-.015em}
 }
 /* no focus box after a mouse click; keyboard users still get the outline */
 .pv-header a:focus:not(:focus-visible),.pv-header button:focus:not(:focus-visible),.pv-mega a:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+.pv-prose .pv-dlogo{display:block;height:64px;width:auto;max-width:100%;margin:0 0 1.5rem}
+@media (max-width:30em){.pv-prose .pv-dlogo{height:48px}}
