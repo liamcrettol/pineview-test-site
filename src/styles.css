@@ -688,3 +688,55 @@ h1,h2,h3{letter-spacing:-.015em}
 .pv-header a:focus:not(:focus-visible),.pv-header button:focus:not(:focus-visible),.pv-mega a:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 .pv-prose .pv-dlogo{display:block;height:64px;width:auto;max-width:100%;margin:0 0 1.5rem}
 @media (max-width:30em){.pv-prose .pv-dlogo{height:48px}}
+
+/* ============ Motion (v1) ============
+   Every effect maps to a stock Wix Studio animation or hover setting, so it can be rebuilt without code.
+   Timing tokens: quick 150ms (hover/press), base 220ms (menus, panels), enter 500ms (page load / reveal).
+   Easing: ease-out on the way in, ease-in on the way out. Nothing loops. Respect reduced motion. */
+:root{--t-quick:150ms;--t-base:220ms;--t-enter:500ms;--ease-out:cubic-bezier(.2,.7,.2,1)}
+@keyframes pv-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pv-fade{from{opacity:0}to{opacity:1}}
+@keyframes pv-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* 1. Page load: hero heading, search, then facts glide in once (Wix: Entrance "Glide In", 500ms, delays 0/80/160ms) */
+.pv-hero--photo h1{animation:pv-rise var(--t-enter) var(--ease-out) both}
+.pv-hero--photo .usa-search{animation:pv-rise var(--t-enter) var(--ease-out) 80ms both}
+.pv-hero--photo .pv-facts{animation:pv-rise var(--t-enter) var(--ease-out) 160ms both}
+.pv-hero__img{animation:pv-fade 900ms ease-out both}
+/* inner page title (Wix: Entrance "Fade In", 400ms) */
+.pv-phead h1,.pv-phead .usa-intro{animation:pv-rise 400ms var(--ease-out) both}
+.pv-phead .usa-intro{animation-delay:60ms}
+
+/* 2. Scroll reveal for content below the fold, once only (Wix: Entrance "Fade In" + small slide, 500ms, play once) */
+.js-motion .pv-reveal{opacity:0;transform:translateY(12px);transition:opacity var(--t-enter) var(--ease-out),transform var(--t-enter) var(--ease-out)}
+.js-motion .pv-reveal.is-in{opacity:1;transform:none}
+
+/* 3. Dropdown menus open with a short drop (Wix: mega menu / dropdown "Fade" transition, 200ms) */
+.pv-mega:not([hidden]){animation:pv-drop var(--t-base) var(--ease-out) both}
+.pv-header .usa-nav__primary button[aria-expanded] span::after{transition:transform var(--t-base) var(--ease-out)}
+.pv-header .usa-nav__primary button[aria-expanded=true] span::after{transform:rotate(180deg)}
+
+/* 4. Hover feedback: colour shifts, never jumps (Wix: Hover "Color change", 150ms) */
+.pv-header .usa-nav__primary>.usa-nav__primary-item>a,.pv-header .usa-nav__primary>.usa-nav__primary-item>button,
+.pv-mega a,.pv-related a,.usa-sidenav a,.pv-links a,.files a,.pv-newslist a b,.pv-events a strong,.pv-footer a,.pv-sechead a,.usa-link{transition:color var(--t-quick) ease-out,background-color var(--t-quick) ease-out,border-color var(--t-quick) ease-out}
+/* service tiles: border + tint, icon slides 2px right (Wix: Hover "Color change" on box, "Move" 2px on icon) */
+.pv-tasks a{transition:border-color var(--t-quick) ease-out,background-color var(--t-quick) ease-out,box-shadow var(--t-quick) ease-out}
+.pv-task__ic{transition:transform var(--t-base) var(--ease-out),background-color var(--t-quick) ease-out}
+.pv-tasks a:hover .pv-task__ic{transform:translateX(2px);background:#d6e8f6}
+/* side menu items nudge right on hover (Wix: Hover "Move" 3px) */
+.usa-sidenav a,.pv-mega__list a,.pv-related a{transition:color var(--t-quick) ease-out,padding-left var(--t-base) var(--ease-out)}
+.usa-sidenav a:hover{padding-left:calc(1rem + 3px)}
+
+/* 5. Press feedback on buttons (Wix: Click interaction "Scale" 98%) */
+.usa-button,.pv-hero--photo .usa-search [type=submit],.btn{transition:background-color var(--t-quick) ease-out,transform 90ms ease-out}
+.usa-button:active,.pv-hero--photo .usa-search [type=submit]:active,.btn:active{transform:scale(.98)}
+
+/* 6. Accordions and the search suggestions open smoothly (Wix: Collapsible text / Accordion default motion) */
+.usa-accordion__content:not([hidden]){animation:pv-drop var(--t-base) var(--ease-out) both}
+.pv-suggest:not([hidden]){animation:pv-drop 160ms var(--ease-out) both}
+.usa-accordion__button{transition:background-color var(--t-quick) ease-out}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js-motion .pv-reveal{opacity:1!important;transform:none!important}
+}

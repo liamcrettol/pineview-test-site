@@ -166,6 +166,21 @@ function setupSuggest(input){
 }
 const bindSuggest = () => document.querySelectorAll('#homeq, #sq').forEach(setupSuggest);
 bindSuggest(); new MutationObserver(bindSuggest).observe(main, { childList: true });
+// Scroll reveal: only content that starts below the fold fades in, once.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealSel = '.pv-band .pv-home__grid > *, .pv-prose > h2, .pv-prose > .files, .pv-prose > .pv-links, .pv-prose > .usa-accordion, .boards > *, .pv-footer .pv-fgrid > *';
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+const bindReveal = () => {
+  if (reduce || !io) return;
+  document.documentElement.classList.add('js-motion');
+  const fold = innerHeight;
+  document.querySelectorAll(revealSel).forEach(el => {
+    if (el.dataset.rv) return; el.dataset.rv = 1;
+    if (el.getBoundingClientRect().top < fold) return;
+    el.classList.add('pv-reveal'); io.observe(el);
+  });
+};
+bindReveal(); new MutationObserver(bindReveal).observe(main, { childList: true });
 </script>
 </body>
 </html>
