@@ -740,3 +740,12 @@ h1,h2,h3{letter-spacing:-.015em}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js-motion .pv-reveal{opacity:1!important;transform:none!important}
 }
+/* tile hover, v2: quiet. No underline, no blue frame, no bottom bar. Title turns blue, box gets a faint grey tint. */
+.pv-tasks a:hover,.pv-split .pv-tasks a:hover{border-color:#c5ced8!important;background:#f7f9fb!important;box-shadow:none!important;text-decoration:none!important}
+.pv-tasks a:hover span,.pv-tasks a:hover b,.pv-tasks a:hover small{text-decoration:none!important}
+.pv-tasks a:hover .pv-task__tx b{color:var(--blue-d,#005a8f)}
+.pv-tasks a:hover .pv-task__ic{background:#e8f1f9!important}
+/* make entrances readable: a bit more travel and time */
+@keyframes pv-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.js-motion .pv-reveal{transform:translateY(20px)}
+:root{--t-enter:650ms}
