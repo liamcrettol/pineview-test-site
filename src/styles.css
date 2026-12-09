@@ -767,5 +767,5 @@ a,button{-webkit-tap-highlight-color:transparent}
 .pv-hero__img{object-position:center 22%}
 .pv-phead__img{object-position:center 30%}
 /* hero fade: dark behind the search block, photo clear from the middle on */
-.pv-hero--photo::before{background:linear-gradient(90deg,rgba(6,24,42,.9) 0%,rgba(6,24,42,.82) 30%,rgba(6,24,42,.25) 46%,rgba(6,24,42,0) 52%)}
+.pv-hero--photo::before{background:linear-gradient(90deg,rgba(6,24,42,.92) 0%,rgba(6,24,42,.86) 42%,rgba(6,24,42,.25) 72%,rgba(6,24,42,.25) 100%)}
 @media (max-width:63.99em){.pv-hero--photo::before{background:linear-gradient(90deg,rgba(6,24,42,.88) 0%,rgba(6,24,42,.6) 100%)}}
