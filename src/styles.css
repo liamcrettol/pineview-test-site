@@ -766,3 +766,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* hero photo v2: 2560px reservoir aerial; frame the water and mountains */
 .pv-hero__img{object-position:center 22%}
 .pv-phead__img{object-position:center 30%}
+/* hero fade: dark behind the search block, photo clear from the middle on */
+.pv-hero--photo::before{background:linear-gradient(90deg,rgba(6,24,42,.9) 0%,rgba(6,24,42,.82) 26%,rgba(6,24,42,.35) 42%,rgba(6,24,42,0) 58%)}
+@media (max-width:63.99em){.pv-hero--photo::before{background:linear-gradient(90deg,rgba(6,24,42,.88) 0%,rgba(6,24,42,.6) 100%)}}
