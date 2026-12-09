@@ -156,7 +156,7 @@ const NEWSIMG={'wbecd-hearing':IMG.hearing2,'socd-hearing':IMG.hearing,'outage-m
 export const FOOTER=`
 <div class="grid-container">
  <div class="pv-fgrid">
-  <div class="pv-fabout"><a class="flogo" href="/"><img src="https://pineviewwater.com/wp-content/uploads/2015/10/pineview-water-logo.png?v=3" alt="Pineview Water Systems home" width="279" height="67" referrerpolicy="no-referrer"></a>
+  <div class="pv-fabout"><a class="flogo" href="/"><img src="/pineview-logo.webp" alt="Pineview Water Systems home" width="452" height="136"></a>
    <p>Secondary irrigation water for the Ogden River Water Users’ Association, South Ogden Conservation District and Weber-Box Elder Conservation District.</p>
    <a class="pv-fb" href="${FB}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.7c0-.5.3-.7 1-.7z"/></svg><span>Follow us on Facebook</span></a></div>
   <nav aria-label="Residents links"><h2>Residents</h2><a href="/residents/meters">Meter portal login</a><a href="/residents/outage">Water outage map</a><a href="/residents/watering">Watering restrictions</a><a href="/residents/conservation">Conservation tips</a><a href="/residents/safety">Secondary water safety</a></nav>
