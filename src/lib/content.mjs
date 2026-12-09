@@ -150,7 +150,7 @@ function icons(){return {
  news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>'
 }}
 export function ic(n,c=''){return `<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons()[n]}</svg>`}
-const IMG={meter:U('2026/10/meter.png'),minutes:U('2021/04/minutes-2.jpg'),maps:LIVE+'/img/maps.png',conservation:LIVE+'/img/conservation.jpg',projects:LIVE+'/img/projects.jpg',design:U('2026/10/design-standards.jpg'),forms:LIVE+'/img/forms.jpg',service:LIVE+'/img/service.jpg',hearing:U('2025/11/Notice-of-Public-Hearing.jpg'),hearing2:U('2017/04/public-hearing.jpg'),slow:U('2026/05/Slow-the-Flow.png'),metering:U('2026/10/Pineview_Secondary_Metering_Web.jpg'),lake:U('2021/09/P1200397_9398-1-scaled.jpg')};
+const IMG={meter:U('2026/10/meter.png'),minutes:U('2021/04/minutes-2.jpg'),maps:LIVE+'/img/maps.png',conservation:LIVE+'/img/conservation.jpg',projects:LIVE+'/img/projects.jpg',design:U('2026/10/design-standards.jpg'),forms:LIVE+'/img/forms.jpg',service:LIVE+'/img/service.jpg',hearing:U('2025/11/Notice-of-Public-Hearing.jpg'),hearing2:U('2017/04/public-hearing.jpg'),slow:U('2026/05/Slow-the-Flow.png'),metering:U('2026/10/Pineview_Secondary_Metering_Web.jpg'),lake:U('2019/02/P1200446_9447-1.jpg')};
 const NEWSIMG={'wbecd-hearing':IMG.hearing2,'socd-hearing':IMG.hearing,'outage-map':IMG.maps,'end-of-season':U('2026/08/Sept-15th.png'),'current-projects':IMG.projects,'meter-information':IMG.meter,'watering-restrictions':U('2026/04/2026_watering_restrictions_web_optimized.jpg'),'meter-project':IMG.metering,'untreated':IMG.service,'conservation-post':IMG.conservation};
 
 export const FOOTER=`

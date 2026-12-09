@@ -764,5 +764,5 @@ a,button{-webkit-tap-highlight-color:transparent}
 .usa-sidenav a:hover{padding-left:1rem}
 .pv-newslist a:hover b,.pv-events a:hover strong,.pv-links a:hover b{color:var(--blue-d,#005a8f)}
 /* hero photo v2: 2560px reservoir aerial; frame the water and mountains */
-.pv-hero__img{object-position:center 30%}
+.pv-hero__img{object-position:center 22%}
 .pv-phead__img{object-position:center 30%}
