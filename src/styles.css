@@ -749,3 +749,6 @@ h1,h2,h3{letter-spacing:-.015em}
 @keyframes pv-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .js-motion .pv-reveal{transform:translateY(20px)}
 :root{--t-enter:650ms}
+/* no focus outline after a mouse click or tap, anywhere. Keyboard (Tab) users still get one. */
+:focus:not(:focus-visible),a:focus:not(:focus-visible),button:focus:not(:focus-visible),input:focus:not(:focus-visible),summary:focus:not(:focus-visible),[tabindex]:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+a,button{-webkit-tap-highlight-color:transparent}
