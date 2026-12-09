@@ -483,7 +483,6 @@ table.t thead th{background:var(--pv-band);font-weight:700}
   .pv-header .usa-nav__primary>.usa-nav__primary-item:first-child>a::after{left:0}
   .pv-header .usa-nav__primary>.usa-nav__primary-item>.usa-current{color:var(--pv-blue)}
   .pv-header .usa-nav__primary>.usa-nav__primary-item>a:hover,.pv-header .usa-nav__primary>.usa-nav__primary-item>button:hover,.pv-header .usa-nav__primary>.usa-nav__primary-item>button[aria-expanded=true]{color:var(--pv-blue);background:none}
-  .pv-header .usa-nav__primary>.usa-nav__primary-item>a:hover::after,.pv-header .usa-nav__primary>.usa-nav__primary-item>button:hover::after,.pv-header .usa-nav__primary>.usa-nav__primary-item>button[aria-expanded=true]::after{background:var(--pv-blue)!important}
   .pv-header .usa-nav__primary>.usa-nav__primary-item>a:focus-visible,.pv-header .usa-nav__primary>.usa-nav__primary-item>button:focus-visible{outline:3px solid #2491ff;outline-offset:-3px}
 
   /* mega panel */
